@@ -21,7 +21,61 @@
     <script src="script.js" defer></script>
     <title>Fluid Splash</title>
   </head>
-  <body>
-    <canvas id="splash"></canvas>
-  </body>
+  
+<body>
+  <canvas id="splash"></canvas>
+
+  <!-- Animated Center Instruction -->
+  <div class="splash-intro" id="splash-intro">
+    <div class="intro-content">
+      <span class="intro-label">✦ INTERACTIVE EXPERIENCE</span>
+
+      <h1>Make the Colors <span>Flow.</span></h1>
+
+      <p>
+        Move your mouse to create mesmerizing
+        fluid trails and colorful splash effects.
+      </p>
+
+      <div class="intro-hint">
+        <span class="hint-dot"></span>
+        MOVE YOUR CURSOR TO BEGIN
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright Footer -->
+  <footer class="splash-footer">
+    <p>
+      &copy; 2026
+      <a
+        href="https://codediamond.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Muhammad Samran (codediamond.dev)
+      </a>
+      · All Rights Reserved.
+    </p>
+  </footer>
+
+  <!-- Dismiss instruction after first interaction -->
+  <script>
+    (() => {
+      const intro = document.getElementById("splash-intro");
+
+      function hideIntro() {
+        intro.classList.add("is-hidden");
+        window.removeEventListener("pointermove", hideIntro);
+        window.removeEventListener("pointerdown", hideIntro);
+        window.removeEventListener("touchstart", hideIntro);
+      }
+
+      window.addEventListener("pointermove", hideIntro);
+      window.addEventListener("pointerdown", hideIntro);
+      window.addEventListener("touchstart", hideIntro);
+    })();
+  </script>
+</body>
+
 </html>
